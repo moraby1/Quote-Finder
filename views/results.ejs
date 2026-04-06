@@ -1,0 +1,51 @@
+<%- include("partials/header.ejs") %>
+<body class="bg-light">
+
+<div class="container mt-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="text-primary">Quotes Found</h1>
+        <a href="/" class="btn btn-outline-secondary">Back to Search</a>
+    </div>
+
+    <div class="list-group shadow-sm">
+        <% if (quotes.length > 0) { %>
+            <% for (let i of quotes) { %>
+                <div class="list-group-item list-group-item-action p-4">
+                    <p class="fs-4 italic">"<%= i.quote %>"</p>
+                    <div class="text-end">
+                        <span class="text-muted">- </span>
+                        <a href="#" class="author-link fw-bold text-decoration-none" id="<%=i.authorId%>">
+                            <%= i.firstName %> <%= i.lastName %>
+                        </a>
+                        <% if (i.likes) { %>
+                            <br><span class="badge bg-info text-dark mt-2"><%= i.likes %> Likes</span>
+                        <% } %>
+                    </div>
+                </div>
+            <% } %>
+        <% } else { %>
+            <div class="alert alert-warning">No quotes found for this search.</div>
+        <% } %>
+    </div>
+</div>
+
+<div class="modal fade" id="authorModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header bg-primary text-white">
+                <h5 class="modal-title">Author Information</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body" id="authorInfo">
+                </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<%- include("partials/footer.ejs") %>
+<script src="/js/scripts.js"></script>
+</body>
+</html>
